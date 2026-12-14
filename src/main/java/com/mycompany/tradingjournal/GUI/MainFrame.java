@@ -1,13 +1,13 @@
 
 package com.mycompany.tradingjournal.GUI;
 
-import com.mycompany.tradingjournal.GUI.ui.Theme;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
+
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -17,6 +17,8 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+
+import com.mycompany.tradingjournal.GUI.ui.Theme;
 
 public class MainFrame extends JFrame {
 
@@ -133,11 +135,11 @@ public class MainFrame extends JFrame {
             navButtons.forEach((key, btn) -> applyNavStyle(btn, key.equals(id)));
         }
         switch (id) {
-            case DASHBOARD ->
+            case DASHBOARD:
                 dashboardPanel.refresh();
-            case RECORD ->
+            case RECORD:
                 recordPanel.refresh();
-            default -> {
+            default:{
             }
         }
         cardLayout.show(contentPanel, id);

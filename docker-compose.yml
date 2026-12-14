@@ -1,0 +1,24 @@
+services:
+  tradingjournal-db:
+    image: mysql:8.0
+    container_name: tradingjournal
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-padmin123"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+    environment:
+      MYSQL_ROOT_PASSWORD: admin123
+      MYSQL_DATABASE: tradingjournal
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - tradingjournal_data:/var/lib/mysql
+
+volumes:
+  tradingjournal_data:
